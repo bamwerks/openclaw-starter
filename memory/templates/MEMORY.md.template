@@ -1,0 +1,82 @@
+# MEMORY.md — Long-Term Agent Memory
+# Last updated: {DATE}
+# Maintained by: {AGENT_NAME} (main orchestrator session)
+#
+# PURPOSE: Curated, evergreen context that survives daily log rotation.
+# This file grows slowly and is trimmed regularly.
+# Do NOT dump daily logs here — extract only durable insights.
+#
+# HOW TO UPDATE:
+#   - Add entries under the relevant section
+#   - Trim entries older than 90 days that are no longer relevant
+#   - Each entry should be a single bullet with a date prefix
+# ─────────────────────────────────────────────────────────────────────────────
+
+## Identity
+
+- **Agent name:** {AGENT_NAME}
+- **Role:** {AGENT_ROLE}
+- **Swarm:** {SWARM_NAME}
+- **Created:** {DATE}
+- **Owner:** {OWNER}
+
+---
+
+## Active Context
+
+<!-- What's currently in flight? Major initiatives, ongoing projects, open questions. -->
+<!-- Max 5 items. Remove when no longer relevant. -->
+
+- [{DATE}] {description of active context item}
+
+---
+
+## Architecture Decisions
+
+<!-- Decisions that should not be revisited without good reason. -->
+<!-- Format: [DATE] Decision — Rationale — Consequence of changing -->
+
+- [{DATE}] {decision} — {rationale} — {consequence}
+
+---
+
+## Patterns That Work
+
+<!-- Things tried and confirmed effective. Don't re-discover these. -->
+<!-- Format: [DATE] Pattern: {what} — Why it works: {why} -->
+
+- [{DATE}] Pattern: {what} — Why it works: {why}
+
+---
+
+## Things That Failed
+
+<!-- Failures worth remembering. Don't repeat these. -->
+<!-- See also: AVOID.md for hard rules derived from failures -->
+<!-- Format: [DATE] What failed — Why — What to do instead -->
+
+- [{DATE}] {what failed} — {why} — {alternative}
+
+---
+
+## Key Relationships
+
+<!-- Important connections: agents, services, systems, people. -->
+<!-- Format: [NAME] — Role/purpose — Notes -->
+
+- [{NAME}] — {role} — {notes}
+
+---
+
+## Standing Instructions
+
+<!-- Things that apply every session, not just today. -->
+<!-- These override default behaviors. -->
+
+- {standing instruction}
+
+---
+
+## Last Trimmed
+
+{DATE} — Removed entries older than 90 days and promoted key items from daily logs.

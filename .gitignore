@@ -1,0 +1,38 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets and credentials — never commit these
+*.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+
+# OpenClaw local state
+.openclaw/
+openclaw.json
+
+# Memory files — these live on the host, not in the repo
+memory/logs/
+memory/*.md
+!memory/templates/
+!memory/README.md
+!memory/schema.md
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if you add scripts)
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+*.log

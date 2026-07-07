@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# pre-push — Block direct pushes to main/master
+#
+# This prevents force-pushes and direct pushes that bypass the PR process.
+# All changes to main must go through a pull request.
+#
+# Install: copy or symlink to .git/hooks/pre-push
+# Bypass (emergency only): git push --no-verify
+
+set -euo pipefail
+
+PROTECTED_BRANCHES=("main" "master")
+REMOTE="$1"
+REMOTE_URL="$2"
+
+while read local_ref local_sha remote_ref remote_sha; do
+  # Extract the branch name from the ref
+  BRANCH=$(echo "$remote_ref" | sed 's|refs/heads/||')
+  
+  for protected in "${PROTECTED_BRANCHES[@]}"; do
+    if [[ "$BRANCH" == "$protected" ]]; then
+      echo ""
+      echo "❌ BLOCKED: Direct push to '$protected' is not allowed."
+      echo ""
+      echo "   All changes to '$protected' must go through a pull request."
+      echo ""
+      echo "   Workflow:"
+      echo "   → git push origin your-branch"
+      echo "   → gh pr create --title 'feat: ...' --body 'Closes #N'"
+      echo ""
+      echo "   To bypass in an emergency (document why in your PR):"
+      echo "   → git push --no-verify origin $protected"
+      echo ""
+      exit 1
+    fi
+  done
+done
+
+exit 0

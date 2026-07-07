@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+
+<!--
+  openclaw.gateway.plist — LaunchDaemon for OpenClaw Gateway
+  
+  INSTALLATION:
+    1. Replace all {PLACEHOLDERS} with your actual values
+    2. Copy to /Library/LaunchDaemons/ai.openclaw.gateway.plist
+    3. Set permissions: sudo chown root:wheel /Library/LaunchDaemons/ai.openclaw.gateway.plist
+    4. Set mode: sudo chmod 644 /Library/LaunchDaemons/ai.openclaw.gateway.plist
+    5. Load: sudo launchctl load /Library/LaunchDaemons/ai.openclaw.gateway.plist
+    6. Start: sudo launchctl start ai.openclaw.gateway
+  
+  PLACEHOLDERS:
+    {USERNAME}        — The dedicated service user (e.g. "openclaw")
+    {OPENCLAW_PORT}   — The port for the gateway (e.g. "3000")
+    {HOME_DIR}        — Home directory of the service user (e.g. "/opt/openclaw")
+    {NODE_PATH}       — Full path to node binary (run: which node)
+    {OPENCLAW_PATH}   — Full path to openclaw binary (run: which openclaw)
+  
+  MANAGEMENT:
+    Status:   sudo launchctl print system/ai.openclaw.gateway
+    Stop:     sudo launchctl stop ai.openclaw.gateway
+    Restart:  sudo launchctl kickstart -k system/ai.openclaw.gateway
+    Unload:   sudo launchctl unload /Library/LaunchDaemons/ai.openclaw.gateway.plist
+    Logs:     tail -f /var/log/openclaw-gateway.log
+-->
+
+<plist version="1.0">
+<dict>
+
+  <!-- ─── Identity ──────────────────────────────────────────────────── -->
+
+  <!-- Unique label for this daemon. Must match the filename (without .plist). -->
+  <key>Label</key>
+  <string>ai.openclaw.gateway</string>
+
+  <!-- ─── Program ───────────────────────────────────────────────────── -->
+
+  <!-- Full path to the openclaw binary -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>{OPENCLAW_PATH}</string>
+    <string>gateway</string>
+    <string>start</string>
+    <string>--port</string>
+    <string>{OPENCLAW_PORT}</string>
+    <string>--foreground</string>
+  </array>
+
+  <!-- ─── User Context ──────────────────────────────────────────────── -->
+
+  <!-- Run as this user. Must be a valid system user account. -->
+  <key>UserName</key>
+  <string>{USERNAME}</string>
+
+  <!-- Working directory for the process -->
+  <key>WorkingDirectory</key>
+  <string>{HOME_DIR}</string>
+
+  <!-- ─── Environment ───────────────────────────────────────────────── -->
+
+  <!-- Environment variables available to the daemon.
+       DO NOT put secrets here — use openclaw's secrets manager instead. -->
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HOME</key>
+    <string>{HOME_DIR}</string>
+
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+
+    <!-- OpenClaw config directory -->
+    <key>OPENCLAW_HOME</key>
+    <string>{HOME_DIR}/.openclaw</string>
+  </dict>
+
+  <!-- ─── Lifecycle ─────────────────────────────────────────────────── -->
+
+  <!-- Start at system boot (true = system daemon, false = on-demand) -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Restart automatically if the process exits unexpectedly -->
+  <key>KeepAlive</key>
+  <true/>
+
+  <!-- Minimum time (seconds) between restarts to prevent rapid crash loops -->
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+
+  <!-- ─── Logging ───────────────────────────────────────────────────── -->
+
+  <!-- Standard output log -->
+  <key>StandardOutPath</key>
+  <string>/var/log/openclaw-gateway.log</string>
+
+  <!-- Standard error log -->
+  <key>StandardErrorPath</key>
+  <string>/var/log/openclaw-gateway-error.log</string>
+
+  <!-- ─── Process Limits ────────────────────────────────────────────── -->
+
+  <!-- Soft and hard file descriptor limits.
+       Increase if you have many concurrent agent sessions. -->
+  <key>SoftResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>8192</integer>
+  </dict>
+  <key>HardResourceLimits</key>
+  <dict>
+    <key>NumberOfFiles</key>
+    <integer>8192</integer>
+  </dict>
+
+</dict>
+</plist>

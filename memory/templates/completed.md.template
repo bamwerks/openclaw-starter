@@ -1,0 +1,28 @@
+# completed.md — Resolved Items Tracker
+# 
+# PURPOSE: Prevents agents from re-flagging concerns that have already been resolved.
+# Agents MUST read this file at session start and skip any Concerns listed here.
+#
+# HOW TO ADD:
+#   When a Concern is resolved, move it here from the daily log or synthesis file.
+#   Never delete entries — the history is the value.
+#
+# FORMAT:
+#   ### [RESOLUTION-DATE] {concern title}
+#   - Flagged: YYYY-MM-DD
+#   - Resolution: what was done
+#   - Closed by: who or what resolved it
+#   - Lesson: what to remember
+# ─────────────────────────────────────────────────────────────────────────────
+
+## Completed Items
+
+### [{DATE}] {concern title}
+- **Flagged:** {date first raised}
+- **Resolution:** {what was done to resolve it}
+- **Closed by:** {agent name, team, or person}
+- **Lesson:** {what to remember for next time — optional but encouraged}
+
+---
+
+<!-- Add new entries above this line. Most recent at top. -->

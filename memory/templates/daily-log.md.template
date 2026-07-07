@@ -1,0 +1,51 @@
+# {AGENT_NAME} — Daily Log — {DATE}
+# Swarm: {SWARM_NAME}
+# Session started: {TIMESTAMP}
+# ─────────────────────────────────────────────────────────────────────────────
+
+## Observations
+<!-- Factual findings from searches, monitoring, or analysis today. -->
+<!-- Source required: [SEARCH], [FILE], [TOOL], [MEMORY], [UNVERIFIED] -->
+<!-- Max 5 bullets. 1–2 sentences each. -->
+
+- [{SOURCE}] {finding}
+
+## Concerns
+<!-- Items requiring attention. Must reference an Observation above. -->
+<!-- Format: CONCERN: [description] — [why it matters] — [suggested owner/action] -->
+<!-- Max 3. -->
+
+- CONCERN: {description} — {why it matters} — {owner/action}
+
+## Opportunities
+<!-- Improvements or automation opportunities. Not urgent, but valuable. -->
+<!-- Format: OPPORTUNITY: [description] — [value] — [effort: low/med/high] -->
+<!-- Max 3. -->
+
+- OPPORTUNITY: {description} — {value} — effort: {low|med|high}
+
+## Recommendations
+<!-- Concrete next steps. Must reference a Concern or Opportunity. -->
+<!-- Format: ACTION: [what] — [why now] — [who] -->
+<!-- Max 3. -->
+
+- ACTION: {what} — {why now} — {who}
+
+---
+
+## Session Notes
+<!-- Optional: free-form notes, context, or raw observations not in OCOR format. -->
+<!-- Not synthesized by Tier 2. Internal scratchpad only. -->
+
+{notes}
+
+---
+
+## Self-Validation Checklist
+<!-- Complete before closing the session. -->
+
+- [ ] Every Concern references at least one Observation
+- [ ] Every Recommendation references a Concern or Opportunity
+- [ ] No re-flagging of items in completed.md
+- [ ] All sources cited
+- [ ] Total OCOR section < 500 words

@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# commit-msg — Require issue reference in commit messages
+#
+# Valid patterns:
+#   Closes #N
+#   Fixes #N
+#   Refs #N
+#   References #N
+#   Part of #N
+#
+# Case-insensitive. Multiple references allowed.
+#
+# Install: copy or symlink to .git/hooks/commit-msg
+# Bypass (emergency only): git commit --no-verify
+
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Allow merge commits, revert commits, and fixup commits
+if echo "$COMMIT_MSG" | grep -qiE "^(Merge|Revert|fixup!|squash!)"; then
+  exit 0
+fi
+
+# Check for issue reference (case-insensitive)
+if ! echo "$COMMIT_MSG" | grep -qiE "(closes|fixes|refs|references|part of)\s+#[0-9]+"; then
+  echo ""
+  echo "❌ BLOCKED: Commit message must reference an issue."
+  echo ""
+  echo "   Your message:"
+  echo "   $(head -1 "$COMMIT_MSG_FILE")"
+  echo ""
+  echo "   Add one of these patterns:"
+  echo "   → Closes #N    (issue will be closed when PR merges)"
+  echo "   → Refs #N      (issue remains open)"
+  echo "   → Fixes #N     (alias for Closes)"
+  echo ""
+  echo "   Example:"
+  echo "   → feat: add memory pruning — Closes #42"
+  echo ""
+  echo "   No issue yet? Create one first:"
+  echo "   → gh issue create --title 'feat: ...' --body '...'"
+  echo ""
+  echo "   To bypass in an emergency (document why):"
+  echo "   → git commit --no-verify"
+  echo ""
+  exit 1
+fi
+
+exit 0

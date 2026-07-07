@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# pre-commit — Block direct commits to main/master
+#
+# Install: copy or symlink to .git/hooks/pre-commit
+# Bypass (emergency only): git commit --no-verify
+
+set -euo pipefail
+
+PROTECTED_BRANCHES=("main" "master")
+CURRENT_BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
+
+for branch in "${PROTECTED_BRANCHES[@]}"; do
+  if [[ "$CURRENT_BRANCH" == "$branch" ]]; then
+    echo ""
+    echo "❌ BLOCKED: Direct commits to '$branch' are not allowed."
+    echo ""
+    echo "   Create a feature branch instead:"
+    echo "   → git checkout -b feat/your-feature-name"
+    echo "   → git commit -m 'feat: your change — Closes #N'"
+    echo "   → git push origin feat/your-feature-name"
+    echo ""
+    echo "   To bypass in an emergency (document why):"
+    echo "   → git commit --no-verify"
+    echo ""
+    exit 1
+  fi
+done
+
+exit 0
