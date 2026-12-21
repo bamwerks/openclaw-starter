@@ -1,6 +1,6 @@
 # OpenClaw Starter — Production patterns for running AI agent swarms at scale
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![OpenClaw Compatible](https://img.shields.io/badge/OpenClaw-compatible-blue)](https://github.com/openclaw/openclaw)
 [![Works with openclaw-hooks](https://img.shields.io/badge/addon-openclaw--hooks-green)](https://github.com/bamwerks/openclaw-hooks)
 [![Works with openclaw-search](https://img.shields.io/badge/addon-openclaw--search-yellow)](https://github.com/bamwerks/openclaw-search)
@@ -121,4 +121,6 @@ This repo is a starter kit, not a polished product. If you find patterns that wo
 
 ## License
 
-MIT — see [LICENSE](./LICENSE)
+Copyright (c) 2026 Brandt Meyers.
+
+Licensed under the [Apache License, Version 2.0](./LICENSE). See [NOTICE](./NOTICE).
