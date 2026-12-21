@@ -19,12 +19,12 @@ COMMIT_MSG_FILE="$1"
 COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
 
 # Allow merge commits, revert commits, and fixup commits
-if echo "$COMMIT_MSG" | grep -qiE "^(Merge|Revert|fixup!|squash!)"; then
+if grep -qiE "^(Merge|Revert|fixup!|squash!)" <<<"$COMMIT_MSG"; then
   exit 0
 fi
 
 # Check for issue reference (case-insensitive)
-if ! echo "$COMMIT_MSG" | grep -qiE "(closes|fixes|refs|references|part of)\s+#[0-9]+"; then
+if ! grep -qiE "(closes|fixes|refs|references|part of)\s+#[0-9]+" <<<"$COMMIT_MSG"; then
   echo ""
   echo "❌ BLOCKED: Commit message must reference an issue."
   echo ""

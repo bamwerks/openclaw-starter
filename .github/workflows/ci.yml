@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint scripts and config
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # shellcheck is preinstalled on GitHub's Ubuntu runners.
+      - name: shellcheck git hooks
+        run: |
+          shellcheck --version
+          shellcheck -S warning git-hooks/commit-msg git-hooks/install.sh \
+            git-hooks/pre-commit git-hooks/pre-push
+
+      - name: Validate launchd plist
+        run: |
+          python3 - <<'PY'
+          import plistlib, sys
+          with open("macos/openclaw.gateway.plist", "rb") as f:
+              plistlib.load(f)
+          print("plist ok")
+          PY
+
+      - name: Test git hooks
+        run: |
+          set -u
+          tmp="$(mktemp -d)"
+          printf 'feat: x\n\nCloses #3\n' > "$tmp/ok"
+          printf 'feat: x\n' > "$tmp/bad"
+          bash git-hooks/commit-msg "$tmp/ok"
+          if bash git-hooks/commit-msg "$tmp/bad"; then
+            echo "commit-msg accepted a message without an issue reference"; exit 1
+          fi
+          echo "refs/heads/f 1 refs/heads/f 2" | bash git-hooks/pre-push origin url
+          if echo "refs/heads/f 1 refs/heads/main 2" | bash git-hooks/pre-push origin url; then
+            echo "pre-push allowed a push to main"; exit 1
+          fi
