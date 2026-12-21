@@ -1,6 +1,6 @@
 # OpenClaw Ecosystem
 
-The Bamwerks open source tools form a layered stack. Start with the foundation and add capabilities as your needs grow.
+The BamWerks open source tools form a layered stack. Start with the foundation and add capabilities as your needs grow.
 
 ## The Stack
 
