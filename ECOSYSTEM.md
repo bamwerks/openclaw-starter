@@ -81,7 +81,7 @@ Morning (4:45 AM – 5:30 AM)
 
 | Repo | Description | License | Status |
 |---|---|---|---|
-| [openclaw-starter](https://github.com/bamwerks/openclaw-starter) | This repo — production patterns | MIT | Active |
-| [openclaw-hooks](https://github.com/bamwerks/openclaw-hooks) | Runtime governance hooks | MIT | Active |
-| [openclaw-secrets-plugin](https://github.com/bamwerks/openclaw-secrets-plugin) | Tiered secrets management | MIT | Active |
+| [openclaw-starter](https://github.com/bamwerks/openclaw-starter) | This repo — production patterns | Apache-2.0 | Active |
+| [openclaw-hooks](https://github.com/bamwerks/openclaw-hooks) | Runtime governance hooks | Apache-2.0 | Active |
+| [openclaw-secrets-plugin](https://github.com/bamwerks/openclaw-secrets-plugin) | Tiered secrets management | Apache-2.0 | Active |
 | [openclaw-search](https://github.com/bamwerks/openclaw-search) | Local SearXNG web search | MIT | Active |
