@@ -10,10 +10,9 @@
 set -euo pipefail
 
 PROTECTED_BRANCHES=("main" "master")
-REMOTE="$1"
-REMOTE_URL="$2"
+# Git passes the remote name and URL as $1 and $2; this hook does not need them.
 
-while read local_ref local_sha remote_ref remote_sha; do
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
   # Extract the branch name from the ref
   BRANCH=$(echo "$remote_ref" | sed 's|refs/heads/||')
   
